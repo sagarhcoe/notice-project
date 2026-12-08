@@ -14,20 +14,73 @@
     <link rel="stylesheet" href="/static/css/bootstrap.css">
     <link rel="stylesheet" href="/static/css/styles.css">
     <style>
-        .me-menu { position: relative }
-        .me-menu summary { list-style: none; cursor: pointer; border-radius: 8px }
-        .me-menu summary::-webkit-details-marker { display: none }
-        .me-menu summary:hover { background: rgba(255, 255, 255, .06) }
-        .me-caret { color: #9fb2d8; font-size: 12px; transition: transform .15s }
-        .me-menu:not([open]) .me-caret { transform: rotate(180deg) }
-        .me-pop { position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); z-index: 20;
-            background: var(--bs-body-bg); border: 1px solid var(--bs-border-color); border-radius: 10px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, .18); padding: 6px; display: grid; gap: 2px }
-        .me-pop a, .me-pop button { display: block; width: 100%; text-align: left; padding: 8px 10px;
-            border: 0; border-radius: 6px; background: none; color: var(--bs-body-color);
-            font: inherit; font-size: 13px; text-decoration: none; cursor: pointer }
-        .me-pop a:hover, .me-pop button:hover { background: var(--bs-tertiary-bg) }
-        .me-pop .out { color: var(--bs-danger) }
+        .me-menu {
+            position: relative
+        }
+
+        .me-menu summary {
+            list-style: none;
+            cursor: pointer;
+            border-radius: 8px
+        }
+
+        .me-menu summary::-webkit-details-marker {
+            display: none
+        }
+
+        .me-menu summary:hover {
+            background: rgba(255, 255, 255, .06)
+        }
+
+        .me-caret {
+            color: #9fb2d8;
+            font-size: 12px;
+            transition: transform .15s
+        }
+
+        .me-menu:not([open]) .me-caret {
+            transform: rotate(180deg)
+        }
+
+        .me-pop {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: calc(100% + 6px);
+            z-index: 20;
+            background: var(--bs-body-bg);
+            border: 1px solid var(--bs-border-color);
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+            padding: 6px;
+            display: grid;
+            gap: 2px
+        }
+
+        .me-pop a,
+        .me-pop button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 8px 10px;
+            border: 0;
+            border-radius: 6px;
+            background: none;
+            color: var(--bs-body-color);
+            font: inherit;
+            font-size: 13px;
+            text-decoration: none;
+            cursor: pointer
+        }
+
+        .me-pop a:hover,
+        .me-pop button:hover {
+            background: var(--bs-tertiary-bg)
+        }
+
+        .me-pop .out {
+            color: var(--bs-danger)
+        }
     </style>
 </head>
 
@@ -102,7 +155,7 @@
                         <use href="#i-settings" />
                     </svg>Settings / सेटिङहरू</span></a>
         </nav>
-        
+
         <details class="me-menu mt-auto">
             <summary class="me"><span class="av">SS</span>
                 <div class="flex-fill"><b>Sita Sharma</b><small>Training Unit</small></div>
@@ -117,7 +170,7 @@
             </div>
         </details>
 
-        
+
     </aside>
     <main>
         <header>
@@ -147,7 +200,7 @@
     {% for i in messages %}
     <script>
         Swal.fire({
-            title: "Ok",
+            title: "",
             text: '{{i|safe}}',
         });
     </script>

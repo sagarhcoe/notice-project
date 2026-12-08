@@ -5,31 +5,64 @@
 
 {% block content %}
 <div class="box w">
-    <div class="rw"><h3 class="m-0">Users / प्रयोगकर्ताहरू</h3><button class="btn btn-primary" popovertarget="add">+ Add user / प्रयोगकर्ता थप्नुहोस्</button></div>
+    <div class="rw">
+        <h3 class="m-0">Users / प्रयोगकर्ताहरू</h3><button class="btn btn-primary" popovertarget="add">+ Add user /
+            प्रयोगकर्ता थप्नुहोस्</button>
+    </div>
     <table class="table table-hover align-middle mb-0">
-        <thead><tr><th>Name / नाम</th><th>Email / इमेल</th><th>Office / कार्यालय</th></tr></thead>
+        <thead>
+            <tr>
+                <th>Name / नाम</th>
+                <th>Email / इमेल</th>
+                <th>Office / कार्यालय</th>
+            </tr>
+        </thead>
         <tbody>
-            <tr><td>Sita Sharma</td><td>sita.sharma@office.gov</td><td>Training</td></tr>
-            <tr><td>Ram Thapa</td><td>ram.thapa@office.gov</td><td>ICT Unit</td></tr>
-            <tr><td>Hari Karki</td><td>hari.karki@office.gov</td><td>Administration</td></tr>
-            <tr><td>Gita Rai</td><td>gita.rai@office.gov</td><td>Finance</td></tr>
-            <tr><td>Mohan Joshi</td><td>mohan.joshi@office.gov</td><td>Logistics</td></tr>
-            <tr><td>Anita Gurung</td><td>anita.gurung@office.gov</td><td>Training</td></tr>
-            <tr><td>Bikash Shah</td><td>bikash.shah@office.gov</td><td>ICT Unit</td></tr>
-            <tr><td>Rina Magar</td><td>rina.magar@office.gov</td><td>Administration</td></tr>
-            <tr><td>Dev Basnet</td><td>dev.basnet@office.gov</td><td>Finance</td></tr>
-            <tr><td>Kiran Lama</td><td>kiran.lama@office.gov</td><td>Logistics</td></tr>
+            {% for i in object_list %}
+            <tr>
+                <td>{{i.username}}</td>
+                <td>{{i.email}}</td>
+                <td>{{i.office.name}}</td>
+            </tr>
+            {% endfor %}
         </tbody>
     </table>
 </div>
 
-<form class="pop" id="add" popover>
+<form class="pop" id="add" popover method="post">
+    {% csrf_token %}
     {% if t %}<input type="hidden" name="theme" value="dark">{% endif %}
-    <div class="rw"><h4 class="fw-bold m-0">Add user / प्रयोगकर्ता थप्नुहोस्</h4><button type="button" class="btn-close" popovertarget="add" popovertargetaction="hide" aria-label="Close"></button></div>
-    <label for="un">Name / नाम</label>
-    <input class="form-control" id="un" required autofocus>
+    <div class="rw">
+        <h4 class="fw-bold m-0">Add user / प्रयोगकर्ता थप्नुहोस्</h4><button type="button" class="btn-close"
+            popovertarget="add" popovertargetaction="hide" aria-label="Close"></button>
+    </div>
+
+    <label for="un">Email</label>
+    <input class="form-control" id="un" required autofocus name="email" type="email">
+
+    <label for="un">UserName / नाम</label>
+    <input class="form-control" id="un" required autofocus name="username">
+
+    <label for="un">Password</label>
+    <input type="password" class="form-control" id="un" required autofocus name="password">
+
+
     <label for="uo">Office / कार्यालय</label>
-    <select class="form-select" id="uo"><option>Administration</option><option>ICT Unit</option><option>Training</option><option>Finance</option><option>Logistics</option></select>
+    <select class="form-select" id="uo" name="office" required>
+        {% for i in offices %}
+        <option value="{{i.id}}">{{i.name}}</option>
+        {% endfor %}
+    </select>
+
+    <label for="uo">Role</label>
+    <select class="form-select" id="uo" name="role" required>
+        </option>
+        <option value="ADMIN">ADMIN</option>,
+        <option value="NOTICE_MAKER">NOTICE MAKER</option>,
+        <option value="REPORT_VIEWER">REPORT VIEWER</option>,
+        <option value="USER_MANAGEMENT">USER MANAGEMENT</option>,
+        <option value="OFFICE_MANAGEMENT">OFFICE MANAGEMENT</option>,
+    </select>
     <button class="btn btn-primary mt-3">Save user / प्रयोगकर्ता सुरक्षित गर्नुहोस्</button>
 </form>
 {% endblock %}

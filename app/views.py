@@ -1,5 +1,6 @@
+from users.models import Office, User
 from core import settings
-from app.forms import LoginForm
+from app.forms import LoginForm, OfficeForm, UserForm
 from django.views.generic import TemplateView, ListView, DetailView, RedirectView, CreateView, UpdateView,  DeleteView
 
 # Can use this view for login
@@ -19,7 +20,6 @@ from django.contrib import messages
 
 class HomePageView(TemplateView):
     template_name = "index.html"
-
 
 class LoginView(TemplateView):
     template_name = "login.html"
@@ -59,6 +59,45 @@ class LogoutPageView(TemplateView):
         messages.info(request, "Logged out successfully!",)
         return redirect(settings.LOGIN_URL)
 
+# Logged in routes
+
+class OfficeManagementView(LoginRequiredMixin, ListView):
+    template_name = "offices.html"
+    queryset = Office.objects.all()
+    paginate_by = 10
+
+    def post(self, request, *args, **kwargs):
+        form = OfficeForm(data=request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Office added successfully!")
+        else:
+            messages.info(request, " ".join(i[0] for i in form.errors.values()), extra_tags="danger")
+        
+        return redirect("office-management")
+
+class UserManagementView(LoginRequiredMixin, ListView):
+    template_name = "users.html"
+    queryset = User.objects.all()
+    paginate_by = 10
+
+    def get_context_data(self, *args, **kwargs):
+        data = super().get_context_data(*args, **kwargs)
+        data.update(
+            offices = Office.objects.all(),
+        )
+        return data
+
+    def post(self, request, *args, **kwargs):
+        form = UserForm(data=request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "User added successfully!")
+        else:
+            messages.info(request, " ".join(i[0] for i in form.errors.values()), extra_tags="danger")
+        
+        return redirect("user-management")
+
 class CircularAddView(LoginRequiredMixin, TemplateView):
     template_name = "publish.html"
 
@@ -66,13 +105,7 @@ class NotificationsView(LoginRequiredMixin, TemplateView):
     template_name = "notifications.html"
 
 class TrackingView(LoginRequiredMixin, TemplateView):
+
     template_name = "tracking.html"
-
-class UserManagementView(LoginRequiredMixin, TemplateView):
-    template_name = "users.html"
-
-class OfficeManagementView(LoginRequiredMixin, TemplateView):
-    template_name = "offices.html"
-
 class SettingsView(LoginRequiredMixin, TemplateView):
     template_name = "settings.html"

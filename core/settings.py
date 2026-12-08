@@ -38,6 +38,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    # CREATED APPS
+    'users',
 ]
 
 MIDDLEWARE = [
@@ -129,3 +131,6 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL= 'index'
+
+
+AUTH_USER_MODEL = "users.User"
