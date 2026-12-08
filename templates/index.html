@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+{% block on_board %}on{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div>
+        <small>Official notices / आधिकारिक सूचनाहरू</small>
+        <h2>Namaste, Sita</h2>
+        <p>You have <b>2</b> unread notices and <b>1</b> urgent awaiting your attention.</p>
+    </div>
+    <a class="btn btn-gold" href="/publish.html{{ t }}">Publish circular / परिपत्र प्रकाशित गर्नुहोस्</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3">
+        <div class="stat" style="--c:var(--pr);--cb:var(--pl)"><span class="ib"><svg class="ic">
+                    <use href="#i-file" />
+                </svg></span>
+            <div>
+                <div class="n">6</div><small>Total notices / जम्मा सूचनाहरू</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="stat" style="--c:var(--am);--cb:var(--al)"><span class="ib"><svg class="ic">
+                    <use href="#i-mail" />
+                </svg></span>
+            <div>
+                <div class="n">2</div><small>Unread / नपढिएका</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="stat" style="--c:var(--rd);--cb:var(--rl)"><span class="ib"><svg class="ic">
+                    <use href="#i-alert" />
+                </svg></span>
+            <div>
+                <div class="n">1</div><small>Urgent / अत्यावश्यक</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="stat" style="--c:var(--gn);--cb:var(--gl)"><span class="ib"><svg class="ic">
+                    <use href="#i-clock" />
+                </svg></span>
+            <div>
+                <div class="n">2</div><small>Published today / आज प्रकाशित</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# Filter titles. CSS shows the one named in the URL, like /#unread #}
+<b class="lt" id="today">Today's notices / आजका सूचनाहरू · 2</b>
+<b class="lt" id="week">This week / यस हप्ता · 5</b>
+<b class="lt" id="month">This month / यस महिना · 4</b>
+<b class="lt" id="unread">Unread notices / नपढिएका सूचनाहरू · 2</b>
+<b class="lt" id="urgent">Important / urgent / महत्त्वपूर्ण / अत्यावश्यक · 3</b>
+<b class="lt" id="dec3">Notices on 2026-12-03 · 1 <a class="btn btn-sm btn-outline-secondary" href="#all">Clear date /
+        मिति हटाउनुहोस्</a></b>
+<b class="lt" id="dec2">Notices on 2026-12-02 · 1 <a class="btn btn-sm btn-outline-secondary" href="#all">Clear date /
+        मिति हटाउनुहोस्</a></b>
+<b class="lt" id="all">All notices / सबै सूचनाहरू · 6</b>
+
+<div class="board">
+    <div class="card nt urgent f-today f-week f-month f-unread f-urgent">
+        <div class="rw">
+            <div class="meta"><span class="tag">Circular</span><span class="tag u">urgent</span><span class="tag n">New
+                    / नयाँ</span></div>
+            <small class="ref">CIR/082/101</small>
+        </div>
+        <h3 class="unr"><button class="stretched-link" popovertarget="n1">Mandatory cybersecurity awareness
+                session</button></h3>
+        <p>All staff must attend the cybersecurity awareness session on Sunday at 11:00 in the main hall. Bring your
+            office ID card. Attendance will be recorded.</p>
+        <div class="ft">
+            <span class="org"><i>IC</i>ICT Unit</span>
+            <span>Today / आज</span>
+            <span class="ms-auto"><svg class="ic">
+                    <use href="#i-clip" />
+                </svg>PDF</span>
+        </div>
+        <div>
+            <div class="bar"><i style="width:20%"></i></div>
+            <small class="vl">2 of 10 viewed</small>
+        </div>
+    </div>
+    <div class="card nt important f-today f-week f-month f-unread f-urgent">
+        <div class="rw">
+            <div class="meta"><span class="tag">Notice</span><span class="tag i">important</span><span class="tag n">New
+                    / नयाँ</span></div>
+            <small class="ref">NOT/082/245</small>
+        </div>
+        <h3 class="unr"><button class="stretched-link" popovertarget="n2">Revised office hours for winter
+                season</button></h3>
+        <p>Effective next Sunday, office hours will be 10:00 to 16:00 until further notice. Section chiefs should inform
+            their teams.</p>
+        <div class="ft">
+            <span class="org"><i>AD</i>Administration</span>
+            <span>Today / आज</span>
+            <span class="ms-auto"><svg class="ic">
+                    <use href="#i-clip" />
+                </svg>PDF</span>
+        </div>
+        <div>
+            <div class="bar"><i style="width:30%"></i></div>
+            <small class="vl">3 of 10 viewed</small>
+        </div>
+    </div>
+    <div class="card nt normal f-week f-month f-dec3">
+        <div class="rw">
+            <div class="meta"><span class="tag">Directive</span></div>
+            <small class="ref">DIR/082/019</small>
+        </div>
+        <h3><button class="stretched-link" popovertarget="n3">Directive on leave application procedure</button></h3>
+        <p>All leave applications must be submitted through the section chief at least three working days in advance,
+            except emergencies.</p>
+        <div class="ft">
+            <span class="org"><i>AD</i>Administration</span>
+            <span>Yesterday / हिजो</span>
+            <span class="ms-auto"><svg class="ic">
+                    <use href="#i-clip" />
+                </svg>DOCX</span>
+        </div>
+        <div>
+            <div class="bar"><i style="width:60%"></i></div>
+            <small class="vl">6 of 10 viewed</small>
+        </div>
+    </div>
+    <div class="card nt important f-week f-month f-urgent f-dec2">
+        <div class="rw">
+            <div class="meta"><span class="tag">Letter</span><span class="tag i">important</span><span class="tag n">New
+                    / नयाँ</span></div>
+            <small class="ref">LTR/082/310</small>
+        </div>
+        <h3 class="unr"><button class="stretched-link" popovertarget="n4">Annual asset inventory verification</button>
+        </h3>
+        <p>Concerned offices are requested to complete asset inventory verification and submit the signed forms by the
+            end of this week.</p>
+        <div class="ft">
+            <span class="org"><i>LO</i>Logistics</span>
+            <span>2026-12-02</span>
+            <span class="ms-auto"><svg class="ic">
+                    <use href="#i-clip" />
+                </svg>XLSX</span>
+        </div>
+        <div>
+            <div class="bar"><i style="width:33%"></i></div>
+            <small class="vl">2 of 6 viewed</small>
+        </div>
+    </div>
+    <div class="card nt normal f-week">
+        <div class="rw">
+            <div class="meta"><span class="tag">Circular</span></div>
+            <small class="ref">CIR/082/098</small>
+        </div>
+        <h3><button class="stretched-link" popovertarget="n5">Training schedule for new trainee batch</button></h3>
+        <p>The schedule for the next trainee batch has been finalised. Instructors should review the attached timetable
+            and confirm availability.</p>
+        <div class="ft">
+            <span class="org"><i>TR</i>Training</span>
+            <span>2026-11-29</span>
+            <span class="ms-auto"><svg class="ic">
+                    <use href="#i-clip" />
+                </svg>PDF</span>
+        </div>
+        <div>
+            <div class="bar"><i style="width:75%"></i></div>
+            <small class="vl">3 of 4 viewed</small>
+        </div>
+    </div>
+    <div class="card nt normal">
+        <div class="rw">
+            <div class="meta"><span class="tag">Notice</span></div>
+            <small class="ref">NOT/082/231</small>
+        </div>
+        <h3><button class="stretched-link" popovertarget="n6">Public holiday notice</button></h3>
+        <p>The office will remain closed on the upcoming public holiday. Essential services staff will follow the duty
+            roster.</p>
+        <div class="ft">
+            <span class="org"><i>AD</i>Administration</span>
+            <span>2026-11-22</span>
+            <span class="ms-auto"><svg class="ic">
+                    <use href="#i-clip" />
+                </svg>PDF</span>
+        </div>
+        <div>
+            <div class="bar"><i style="width:20%"></i></div>
+            <small class="vl">2 of 10 viewed</small>
+        </div>
+    </div>
+</div>
+
+{% include "notice_popups.html" %}
+{% endblock %}

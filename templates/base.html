@@ -1,0 +1,160 @@
+{# t keeps dark mode when moving between pages #}
+{% with t=request.GET.theme|yesno:"?theme=dark," %}
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="{{ t|yesno:'dark,light' }}">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Nepal Police · {% block title %}Notice Board{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/bootstrap.css">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <style>
+        .me-menu { position: relative }
+        .me-menu summary { list-style: none; cursor: pointer; border-radius: 8px }
+        .me-menu summary::-webkit-details-marker { display: none }
+        .me-menu summary:hover { background: rgba(255, 255, 255, .06) }
+        .me-caret { color: #9fb2d8; font-size: 12px; transition: transform .15s }
+        .me-menu:not([open]) .me-caret { transform: rotate(180deg) }
+        .me-pop { position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); z-index: 20;
+            background: var(--bs-body-bg); border: 1px solid var(--bs-border-color); border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .18); padding: 6px; display: grid; gap: 2px }
+        .me-pop a, .me-pop button { display: block; width: 100%; text-align: left; padding: 8px 10px;
+            border: 0; border-radius: 6px; background: none; color: var(--bs-body-color);
+            font: inherit; font-size: 13px; text-decoration: none; cursor: pointer }
+        .me-pop a:hover, .me-pop button:hover { background: var(--bs-tertiary-bg) }
+        .me-pop .out { color: var(--bs-danger) }
+    </style>
+</head>
+
+<body>
+    {% include "icons.html" %}
+    <aside id="sb">
+        <div class="logo"><svg width="40" height="44" viewBox="0 0 40 44" aria-hidden="true">
+                <path d="M20 2 4 8v14c0 11 7 18 16 21 9-3 16-10 16-21V8z" fill="#c9a227" />
+                <path d="M20 6 8 10.5V22c0 8.5 5.5 14 12 16.5 6.5-2.5 12-8 12-16.5V10.5z" fill="#14346f" />
+                <path d="m20 13 2.3 5 5.4.6-4 3.7 1.1 5.4-4.8-2.7-4.8 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="#c9a227" />
+            </svg>
+            <div><b>Nepal Police</b><small>Circular &amp; Notice Board / परिपत्र तथा सूचना पाटी</small></div>
+            <a class="sb-x" href="#!" aria-label="Close menu">✕</a>
+        </div>
+        <div class="cal">
+            <div class="ch"><span>December 2026</span></div>
+            <div class="cg">
+                <span class="h">S</span><span class="h">M</span><span class="h">T</span><span class="h">W</span><span
+                    class="h">T</span><span class="h">F</span><span class="h">S</span>
+                <span></span><span></span><a>1</a><a class="has" href="{% url 'index' %}{{ t }}#dec2">2</a><a
+                    class="has" href="{% url 'index' %}{{ t }}#dec3">3</a><a class="has td"
+                    href="{% url 'index' %}{{ t }}#today">4</a><a>5</a>
+                <a>6</a><a>7</a><a>8</a><a>9</a><a>10</a><a>11</a><a>12</a>
+                <a>13</a><a>14</a><a>15</a><a>16</a><a>17</a><a>18</a><a>19</a>
+                <a>20</a><a>21</a><a>22</a><a>23</a><a>24</a><a>25</a><a>26</a>
+                <a>27</a><a>28</a><a>29</a><a>30</a><a>31</a>
+            </div>
+        </div>
+        <div class="sec">Quick filters / द्रुत छनोट</div>
+        <div>
+            <a class="it" href="{% url 'index' %}{{ t }}#all"><span>All notices / सबै सूचनाहरू</span><span
+                    class="cnt">6</span></a>
+            <a class="it" href="{% url 'index' %}{{ t }}#today"><span>Today's notices / आजका सूचनाहरू</span><span
+                    class="cnt">2</span></a>
+            <a class="it" href="{% url 'index' %}{{ t }}#week"><span>This week / यस हप्ता</span><span
+                    class="cnt">5</span></a>
+            <a class="it" href="{% url 'index' %}{{ t }}#month"><span>This month / यस महिना</span><span
+                    class="cnt">4</span></a>
+            <a class="it" href="{% url 'index' %}{{ t }}#unread"><span>Unread notices / नपढिएका सूचनाहरू</span><span
+                    class="cnt">2</span></a>
+            <a class="it" href="{% url 'index' %}{{ t }}#urgent"><span>Important / urgent / महत्त्वपूर्ण /
+                    अत्यावश्यक</span><span class="cnt">3</span></a>
+        </div>
+        <div class="sec">Navigation / नेभिगेसन</div>
+        <nav>
+            <a class="it {% block on_board %}{% endblock %}" href="{% url 'index' %}{{ t }}"><span
+                    class="d-flex gap-2 align-items-center"><svg class="ic">
+                        <use href="#i-board" />
+                    </svg>Notice Board / सूचना पाटी</span></a>
+            <a class="it {% block on_publish %}{% endblock %}" href="{% url 'circular-add' %}"><span
+                    class="d-flex gap-2 align-items-center"><svg class="ic">
+                        <use href="#i-publish" />
+                    </svg>Publish Circular / परिपत्र प्रकाशित गर्नुहोस्</span></a>
+            <a class="it {% block on_notif %}{% endblock %}" href="{% url 'notifications' %}"><span
+                    class="d-flex gap-2 align-items-center"><svg class="ic">
+                        <use href="#i-notif" />
+                    </svg>My Notifications / मेरा सूचनाहरू</span><span class="cnt">2</span></a>
+            <a class="it {% block on_track %}{% endblock %}" href="{% url 'tracking' %}"><span
+                    class="d-flex gap-2 align-items-center"><svg class="ic">
+                        <use href="#i-track" />
+                    </svg>View Tracking / Reports / अवलोकन विवरण / प्रतिवेदन</span></a>
+            <a class="it {% block on_users %}{% endblock %}" href="{% url 'user-management' %}"><span
+                    class="d-flex gap-2 align-items-center"><svg class="ic">
+                        <use href="#i-users" />
+                    </svg>User Management / प्रयोगकर्ता व्यवस्थापन</span></a>
+            <a class="it {% block on_offices %}{% endblock %}" href="{% url 'office-management' %}"><span
+                    class="d-flex gap-2 align-items-center"><svg class="ic">
+                        <use href="#i-offices" />
+                    </svg>Office Management / कार्यालय व्यवस्थापन</span></a>
+            <a class="it {% block on_settings %}{% endblock %}" href="{% url 'settings' %}"><span
+                    class="d-flex gap-2 align-items-center"><svg class="ic">
+                        <use href="#i-settings" />
+                    </svg>Settings / सेटिङहरू</span></a>
+        </nav>
+        
+        <details class="me-menu mt-auto">
+            <summary class="me"><span class="av">SS</span>
+                <div class="flex-fill"><b>Sita Sharma</b><small>Training Unit</small></div>
+                <span class="me-caret" aria-hidden="true">▴</span>
+            </summary>
+            <div class="me-pop">
+                <a href="{% url 'settings' %}{{ t }}">View profile / प्रोफाइल हेर्नुहोस्</a>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="out">Logout / लगआउट</button>
+                </form>
+            </div>
+        </details>
+
+        
+    </aside>
+    <main>
+        <header>
+            <a class="btn-i" id="menu" href="#sb" aria-label="Open menu">☰</a>
+            <div class="flex-fill">
+                <h1>{% block heading %}Notice Board / सूचना पाटी{% endblock %}</h1>
+                <div class="sub">Friday, 4 December 2026</div>
+            </div>
+            <form class="srch" action="{% url 'index' %}">
+                {% if t %}<input type="hidden" name="theme" value="dark">{% endif %}
+                <span><svg class="ic">
+                        <use href="#i-search" />
+                    </svg></span><input class="form-control" placeholder="Search notices… / सूचना खोज्नुहोस्…"
+                    aria-label="Search notices">
+            </form>
+            <a class="btn-i" href="/notifications.html{{ t }}" title="Notifications / सूचनाहरू"><svg class="ic">
+                    <use href="#i-bell" />
+                </svg><b>2</b></a>
+            <a class="btn-i" href="{{ request.path }}{{ t|yesno:',?theme=dark' }}"
+                title="Toggle theme / थिम परिवर्तन गर्नुहोस्">◐</a>
+        </header>
+        <div id="c">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    {% for i in messages %}
+    <script>
+        Swal.fire({
+            title: "Ok",
+            text: '{{i|safe}}',
+        });
+    </script>
+    {% endfor %}
+</body>
+
+</html>
+
+
+{% endwith %}

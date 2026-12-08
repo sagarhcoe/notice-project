@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}My Notifications{% endblock %}
+{% block heading %}My Notifications / मेरा सूचनाहरू{% endblock %}
+{% block on_notif %}on{% endblock %}
+
+{% block content %}
+<div class="box">
+    <h3 class="mt-0">Unread notifications / नपढिएका सूचनाहरू</h3>
+    <div class="rw py-2 border-bottom">
+        <span><b>Mandatory cybersecurity awareness session</b><br><small class="sub">2026-12-04 · ICT Unit</small></span>
+        <button class="btn btn-outline-secondary btn-sm" popovertarget="n1">Open / खोल्नुहोस्</button>
+    </div>
+    <div class="rw py-2 border-bottom">
+        <span><b>Revised office hours for winter season</b><br><small class="sub">2026-12-04 · Administration</small></span>
+        <button class="btn btn-outline-secondary btn-sm" popovertarget="n2">Open / खोल्नुहोस्</button>
+    </div>
+    <h3 class="mt-4">Email log / इमेल अभिलेख</h3>
+    <div class="sub">✉ "Mandatory cybersecurity awareness session" emailed to 10 users at 09:00</div>
+    <div class="sub">✉ "Revised office hours for winter season" emailed to 10 users at 10:00</div>
+</div>
+
+{% include "notice_popups.html" %}
+{% endblock %}

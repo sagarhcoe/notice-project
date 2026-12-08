@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Settings{% endblock %}
+{% block heading %}Settings / सेटिङहरू{% endblock %}
+{% block on_settings %}on{% endblock %}
+
+{% block content %}
+<div class="box">
+    <h3 class="mt-0">Settings / सेटिङहरू</h3>
+    <label class="pref"><input type="checkbox" checked> Email me when a new notice is published / नयाँ सूचना प्रकाशित हुँदा मलाई इमेल पठाउनुहोस्</label>
+    <label class="pref"><input type="checkbox"> Daily digest of unread notices / नपढिएका सूचनाको दैनिक सारांश</label>
+    <label class="pref"><input type="checkbox" checked> Remind me about urgent notices every 24 hours / अत्यावश्यक सूचनाबारे प्रत्येक २४ घण्टामा सम्झाउनुहोस्</label>
+    <p class="sub mt-3 mb-0">Signed in as / लगइन प्रयोगकर्ता: Sita Sharma (Training)</p>
+</div>
+{% endblock %}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nepal Police · Sign in / लगइन</title>
+    <style>
+        :root {
+            --navy: #0b2a5b;
+            --blue: #14346f;
+            --gold: #c9a227;
+            --bg: #f3f5f9;
+            --card: #fff;
+            --tx: #1a2233;
+            --mu: #667085;
+            --bd: #d6dbe5
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0e1524;
+                --card: #161f33;
+                --tx: #e6eaf2;
+                --mu: #98a2b3;
+                --bd: #2a3550
+            }
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: var(--bg);
+            color: var(--tx);
+            font: 15px/1.5 "Inter", "Noto Sans Devanagari", system-ui, sans-serif
+        }
+
+        main {
+            width: 100%;
+            max-width: 400px;
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-top: 4px solid var(--gold);
+            border-radius: 14px;
+            padding: 32px 28px
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 24px
+        }
+
+        h1 {
+            margin: 10px 0 2px;
+            font-size: 20px
+        }
+
+        header p {
+            margin: 0;
+            color: var(--mu);
+            font-size: 13px
+        }
+
+        label {
+            display: block;
+            margin: 14px 0 6px;
+            font-weight: 600;
+            font-size: 14px
+        }
+
+        input[type=text],
+        input[type=password] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--bd);
+            border-radius: 8px;
+            background: transparent;
+            color: inherit;
+            font: inherit
+        }
+
+        input:focus {
+            outline: 2px solid var(--gold);
+            outline-offset: 1px
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 14px 0 20px;
+            font-size: 13px
+        }
+
+        .row label {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            margin: 0;
+            font-weight: 400
+        }
+
+        a {
+            color: var(--gold)
+        }
+
+        button {
+            width: 100%;
+            padding: 11px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--blue);
+            color: #fff;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        button:hover {
+            background: var(--navy)
+        }
+
+        footer {
+            margin-top: 22px;
+            text-align: center;
+            color: var(--mu);
+            font-size: 12px
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <header>
+            <svg width="48" height="53" viewBox="0 0 40 44" aria-hidden="true">
+                <path d="M20 2 4 8v14c0 11 7 18 16 21 9-3 16-10 16-21V8z" fill="#c9a227" />
+                <path d="M20 6 8 10.5V22c0 8.5 5.5 14 12 16.5 6.5-2.5 12-8 12-16.5V10.5z" fill="#14346f" />
+                <path d="m20 13 2.3 5 5.4.6-4 3.7 1.1 5.4-4.8-2.7-4.8 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="#c9a227" />
+            </svg>
+            <h1>Sign in / लगइन</h1>
+            <p>Circular &amp; Notice Board / परिपत्र तथा सूचना पाटी</p>
+        </header>
+
+        <!-- Set action to your server's login endpoint. -->
+        <form action="" method="post">
+            {% csrf_token %}
+            <label for="username">Office email or username / इमेल वा प्रयोगकर्ता नाम</label>
+            <input type="text" id="username" name="username" autocomplete="username" required autofocus>
+
+            <label for="password">Password / पासवर्ड</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+            <div class="row">
+                <label><input type="checkbox" name="remember"> Remember me / सम्झनुहोस्</label>
+                <a href="#">Forgot password? / पासवर्ड बिर्सनुभयो?</a>
+            </div>
+
+            <button type="submit">Sign in / लगइन गर्नुहोस्</button>
+        </form>
+
+        <footer>For authorised staff only. / अधिकृत कर्मचारीका लागि मात्र।</footer>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    {% for i in messages %}
+    <script>
+        Swal.fire({
+            title: "Ok",
+            text: '{{i|safe}}',
+        });
+    </script>
+    {% endfor %}
+</body>
+
+</html>

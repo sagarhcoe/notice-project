@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Office Management{% endblock %}
+{% block heading %}Office Management / कार्यालय व्यवस्थापन{% endblock %}
+{% block on_offices %}on{% endblock %}
+
+{% block content %}
+<div class="box">
+    <div class="rw"><h3 class="m-0">Offices / कार्यालयहरू</h3><button class="btn btn-primary" popovertarget="add">+ Add office / कार्यालय थप्नुहोस्</button></div>
+    <table class="table table-hover align-middle mb-0">
+        <thead><tr><th>Office / कार्यालय</th><th>Users / प्रयोगकर्ताहरू</th></tr></thead>
+        <tbody>
+            <tr><td>Administration</td><td>2</td></tr>
+            <tr><td>ICT Unit</td><td>2</td></tr>
+            <tr><td>Training</td><td>2</td></tr>
+            <tr><td>Finance</td><td>2</td></tr>
+            <tr><td>Logistics</td><td>2</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<form class="pop" id="add" popover>
+    {% if t %}<input type="hidden" name="theme" value="dark">{% endif %}
+    <div class="rw"><h4 class="fw-bold m-0">Add office / कार्यालय थप्नुहोस्</h4><button type="button" class="btn-close" popovertarget="add" popovertargetaction="hide" aria-label="Close"></button></div>
+    <label for="on">Office name / कार्यालयको नाम</label>
+    <input class="form-control" id="on" required autofocus>
+    <button class="btn btn-primary mt-3">Save office / कार्यालय सुरक्षित गर्नुहोस्</button>
+</form>
+{% endblock %}
