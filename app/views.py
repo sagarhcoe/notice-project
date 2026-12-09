@@ -98,6 +98,7 @@ class UserManagementView(LoginRequiredMixin, ListView):
         
         return redirect("user-management")
 
+
 class CircularAddView(LoginRequiredMixin, TemplateView):
     template_name = "publish.html"
 
@@ -107,5 +108,6 @@ class NotificationsView(LoginRequiredMixin, TemplateView):
 class TrackingView(LoginRequiredMixin, TemplateView):
 
     template_name = "tracking.html"
+
 class SettingsView(LoginRequiredMixin, TemplateView):
     template_name = "settings.html"
