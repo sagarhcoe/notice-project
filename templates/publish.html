@@ -4,35 +4,46 @@
 {% block on_publish %}on{% endblock %}
 
 {% block content %}
-<form class="box" action="{% url 'index' %}">
+{{form.errors}}
+<form class="box" action="" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
     {% if t %}<input type="hidden" name="theme" value="dark">{% endif %}
     <h3 class="mt-0">Publish new circular / नयाँ परिपत्र प्रकाशित गर्नुहोस्</h3>
     <label for="pt">Title / शीर्षक</label>
-    <input class="form-control" id="pt" required>
+    <input class="form-control" id="pt" required name="title">
     <label for="pr">Reference no. / सन्दर्भ नं.</label>
-    <input class="form-control" id="pr" value="CIR/082/106">
+    <input class="form-control" id="pr" value="{{dynamic_ref_no}}" name="ref_no" readonly>
     <div class="rw">
         <div class="flex-fill">
             <label for="py">Type / प्रकार</label>
-            <select class="form-select" id="py"><option>Circular</option><option>Notice</option><option>Directive</option><option>Letter</option></select>
+            <select class="form-select" id="py" name="notice_type">
+                <option value="C">Circular</option>
+                <option value="N">Notice</option>
+                <option value="D">Directive</option>
+                <option value="L">Letter</option>
+            </select>
         </div>
         <div class="flex-fill">
             <label for="pp">Priority / प्राथमिकता</label>
-            <select class="form-select" id="pp"><option>Normal / सामान्य</option><option>Important / महत्त्वपूर्ण</option><option>Urgent / अत्यावश्यक</option></select>
+            <select class="form-select" id="pp" name="priority">
+                <option value="">Normal / सामान्य</option>
+                <option value="I">Important / महत्त्वपूर्ण</option>
+                <option value="U">Urgent / अत्यावश्यक</option>
+            </select>
         </div>
     </div>
     <label>Recipients (none selected = all offices) / प्राप्तकर्ता (कुनै छनोट नभए सबै कार्यालयमा)</label>
     <div class="chips">
-        <label><input type="checkbox">Administration</label>
-        <label><input type="checkbox">ICT Unit</label>
-        <label><input type="checkbox">Training</label>
-        <label><input type="checkbox">Finance</label>
-        <label><input type="checkbox">Logistics</label>
+        {% for i in offices %}
+        <label><input name="office" value="{{i.id}}" type="checkbox">{{i.name}}</label>
+        {% endfor %}
     </div>
     <label for="pb">Details / विवरण</label>
-    <textarea class="form-control" id="pb" rows="5" required></textarea>
+    <textarea class="form-control" id="pb" rows="5" required name="description"></textarea>
     <label for="pf">Attachment (PDF, DOCX, XLSX) / संलग्न फाइल</label>
-    <input type="file" class="form-control" id="pf" accept=".pdf,.docx,.xlsx">
-    <button class="btn btn-primary mt-3">Publish &amp; email all recipients / प्रकाशित गरी सबैलाई इमेल पठाउनुहोस्</button>
+    <input type="file" class="form-control" id="pf" accept=".pdf,.docx,.xlsx" name="attachment">
+    <button class="btn btn-primary mt-3">Publish &amp; email all recipients / प्रकाशित गरी सबैलाई इमेल
+        पठाउनुहोस्</button>
 </form>
 {% endblock %}

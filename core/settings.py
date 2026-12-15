@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     # CREATED APPS
     'users',
+    'notices',
 ]
 
 MIDDLEWARE = [

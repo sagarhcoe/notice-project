@@ -1,3 +1,6 @@
+from django.urls import reverse_lazy, reverse
+from notices.models import Notice
+import random
 from users.models import Office, User
 from core import settings
 from app.forms import LoginForm, OfficeForm, UserForm
@@ -99,8 +102,32 @@ class UserManagementView(LoginRequiredMixin, ListView):
         return redirect("user-management")
 
 
-class CircularAddView(LoginRequiredMixin, TemplateView):
+class CircularAddView(LoginRequiredMixin, CreateView):
     template_name = "publish.html"
+    model = Notice
+    # queryset = Notice.objects.all()
+    fields = "__all__"
+    # form_class=Something
+    success_url = reverse_lazy("index")
+
+    def get_context_data(self, **kwargs):
+        data = super().get_context_data(**kwargs)
+        
+        random_int = random.randint(0,99999999)
+        dynamic_no = f"{random_int}".zfill(8)
+
+        data.update(
+            offices = Office.objects.all(),
+            dynamic_ref_no=dynamic_no,
+        )
+        return data
+
+    def form_invalid(self, form=None):
+        """If the form is invalid, render the invalid form."""
+        return self.render_to_response(self.get_context_data(form=form))
+    
+
+
 
 class NotificationsView(LoginRequiredMixin, TemplateView):
     template_name = "notifications.html"

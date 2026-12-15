@@ -1,4 +1,4 @@
-from app.views import HomePageView, CircularAddView, NotificationsView, TrackingView, UserManagementView, OfficeManagementView, SettingsView, LoginView, LogoutPageView
+from app.views import HomePageView,  NotificationsView, TrackingView, UserManagementView, OfficeManagementView, SettingsView, LoginView, LogoutPageView, CircularAddView
 from django.urls import path
 
 
