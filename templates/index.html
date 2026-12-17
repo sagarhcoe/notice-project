@@ -2,14 +2,16 @@
 {% block on_board %}on{% endblock %}
 
 {% block content %}
+{% if request.user.is_authenticated %}
 <div class="hero">
     <div>
         <small>Official notices / आधिकारिक सूचनाहरू</small>
-        <h2>Namaste, Sita</h2>
+        <h2>Namaste, {{request.user.username}}</h2>
         <p>You have <b>2</b> unread notices and <b>1</b> urgent awaiting your attention.</p>
     </div>
-    <a class="btn btn-gold" href="/publish.html{{ t }}">Publish circular / परिपत्र प्रकाशित गर्नुहोस्</a>
+    <a class="btn btn-gold" href="{% url 'circular-add' %}">Publish circular / परिपत्र प्रकाशित गर्नुहोस्</a>
 </div>
+{% endif %}
 
 <div class="row g-3 mb-4">
     <div class="col-6 col-xl-3">
@@ -63,133 +65,64 @@
 <b class="lt" id="all">All notices / सबै सूचनाहरू · 6</b>
 
 <div class="board">
+    {% for notice in object_list %}
     <div class="card nt urgent f-today f-week f-month f-unread f-urgent">
         <div class="rw">
-            <div class="meta"><span class="tag">Circular</span><span class="tag u">urgent</span><span class="tag n">New
-                    / नयाँ</span></div>
-            <small class="ref">CIR/082/101</small>
+            <div class="meta"><span class="tag">{{notice.get_notice_type_display}}</span><span
+                    class="tag u">{{notice.get_priority_display}}</span>
+                {% if notice.is_new %}
+                <span class="tag n">New/ नयाँ</span>
+                {% endif %}
+            </div>
+            <small class="ref">#{{notice.ref_no}}</small>
         </div>
-        <h3 class="unr"><button class="stretched-link" popovertarget="n1">Mandatory cybersecurity awareness
-                session</button></h3>
-        <p>All staff must attend the cybersecurity awareness session on Sunday at 11:00 in the main hall. Bring your
-            office ID card. Attendance will be recorded.</p>
+        <h3 class="unr"><button class="stretched-link" popovertarget="n1">{{notice.title}}</button></h3>
+        <p>{{notice.description}}</p>
         <div class="ft">
-            <span class="org"><i>IC</i>ICT Unit</span>
-            <span>Today / आज</span>
+            <span class="org"><i>{{notice.office.name|upper|slice:':2'}}</i>{{notice.office.name}}</span>
+            <span>{{notice.publish_date}}</span>
+            {% if notice.attachment_mimetype %}
             <span class="ms-auto"><svg class="ic">
                     <use href="#i-clip" />
-                </svg>PDF</span>
+                </svg>{{notice.attachment_mimetype}}</span>
+            {% endif %}
         </div>
         <div>
             <div class="bar"><i style="width:20%"></i></div>
             <small class="vl">2 of 10 viewed</small>
         </div>
     </div>
-    <div class="card nt important f-today f-week f-month f-unread f-urgent">
-        <div class="rw">
-            <div class="meta"><span class="tag">Notice</span><span class="tag i">important</span><span class="tag n">New
-                    / नयाँ</span></div>
-            <small class="ref">NOT/082/245</small>
-        </div>
-        <h3 class="unr"><button class="stretched-link" popovertarget="n2">Revised office hours for winter
-                season</button></h3>
-        <p>Effective next Sunday, office hours will be 10:00 to 16:00 until further notice. Section chiefs should inform
-            their teams.</p>
-        <div class="ft">
-            <span class="org"><i>AD</i>Administration</span>
-            <span>Today / आज</span>
-            <span class="ms-auto"><svg class="ic">
-                    <use href="#i-clip" />
-                </svg>PDF</span>
-        </div>
-        <div>
-            <div class="bar"><i style="width:30%"></i></div>
-            <small class="vl">3 of 10 viewed</small>
-        </div>
-    </div>
-    <div class="card nt normal f-week f-month f-dec3">
-        <div class="rw">
-            <div class="meta"><span class="tag">Directive</span></div>
-            <small class="ref">DIR/082/019</small>
-        </div>
-        <h3><button class="stretched-link" popovertarget="n3">Directive on leave application procedure</button></h3>
-        <p>All leave applications must be submitted through the section chief at least three working days in advance,
-            except emergencies.</p>
-        <div class="ft">
-            <span class="org"><i>AD</i>Administration</span>
-            <span>Yesterday / हिजो</span>
-            <span class="ms-auto"><svg class="ic">
-                    <use href="#i-clip" />
-                </svg>DOCX</span>
-        </div>
-        <div>
-            <div class="bar"><i style="width:60%"></i></div>
-            <small class="vl">6 of 10 viewed</small>
-        </div>
-    </div>
-    <div class="card nt important f-week f-month f-urgent f-dec2">
-        <div class="rw">
-            <div class="meta"><span class="tag">Letter</span><span class="tag i">important</span><span class="tag n">New
-                    / नयाँ</span></div>
-            <small class="ref">LTR/082/310</small>
-        </div>
-        <h3 class="unr"><button class="stretched-link" popovertarget="n4">Annual asset inventory verification</button>
-        </h3>
-        <p>Concerned offices are requested to complete asset inventory verification and submit the signed forms by the
-            end of this week.</p>
-        <div class="ft">
-            <span class="org"><i>LO</i>Logistics</span>
-            <span>2026-12-02</span>
-            <span class="ms-auto"><svg class="ic">
-                    <use href="#i-clip" />
-                </svg>XLSX</span>
-        </div>
-        <div>
-            <div class="bar"><i style="width:33%"></i></div>
-            <small class="vl">2 of 6 viewed</small>
-        </div>
-    </div>
-    <div class="card nt normal f-week">
-        <div class="rw">
-            <div class="meta"><span class="tag">Circular</span></div>
-            <small class="ref">CIR/082/098</small>
-        </div>
-        <h3><button class="stretched-link" popovertarget="n5">Training schedule for new trainee batch</button></h3>
-        <p>The schedule for the next trainee batch has been finalised. Instructors should review the attached timetable
-            and confirm availability.</p>
-        <div class="ft">
-            <span class="org"><i>TR</i>Training</span>
-            <span>2026-11-29</span>
-            <span class="ms-auto"><svg class="ic">
-                    <use href="#i-clip" />
-                </svg>PDF</span>
-        </div>
-        <div>
-            <div class="bar"><i style="width:75%"></i></div>
-            <small class="vl">3 of 4 viewed</small>
-        </div>
-    </div>
-    <div class="card nt normal">
-        <div class="rw">
-            <div class="meta"><span class="tag">Notice</span></div>
-            <small class="ref">NOT/082/231</small>
-        </div>
-        <h3><button class="stretched-link" popovertarget="n6">Public holiday notice</button></h3>
-        <p>The office will remain closed on the upcoming public holiday. Essential services staff will follow the duty
-            roster.</p>
-        <div class="ft">
-            <span class="org"><i>AD</i>Administration</span>
-            <span>2026-11-22</span>
-            <span class="ms-auto"><svg class="ic">
-                    <use href="#i-clip" />
-                </svg>PDF</span>
-        </div>
-        <div>
-            <div class="bar"><i style="width:20%"></i></div>
-            <small class="vl">2 of 10 viewed</small>
-        </div>
-    </div>
+    {% endfor %}
 </div>
+
+{% if is_paginated %}
+{% with th=request.GET.theme|yesno:"&theme=dark," %}
+<nav class="pager" aria-label="Notice pages" style="margin-top: 2rem;">
+    <small class="text-body-secondary">
+        Showing {{ page_obj.start_index }}–{{ page_obj.end_index }} of {{ page_obj.paginator.count }}
+    </small>
+    <ul class="pagination pagination-sm mb-0">
+        <li class="page-item {% if not page_obj.has_previous %}disabled{% endif %}">
+            <a class="page-link" href="{% if page_obj.has_previous %}?page={{ page_obj.previous_page_number }}{{ th }}{% else %}#{% endif %}"
+                aria-label="Previous">&lsaquo; Prev</a>
+        </li>
+        {% for num in page_obj.paginator.page_range %}
+            {% if num == page_obj.number %}
+            <li class="page-item active" aria-current="page"><span class="page-link">{{ num }}</span></li>
+            {% elif num == 1 or num == page_obj.paginator.num_pages or num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+            <li class="page-item"><a class="page-link" href="?page={{ num }}{{ th }}">{{ num }}</a></li>
+            {% elif num == page_obj.number|add:'-3' or num == page_obj.number|add:'3' %}
+            <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+            {% endif %}
+        {% endfor %}
+        <li class="page-item {% if not page_obj.has_next %}disabled{% endif %}">
+            <a class="page-link" href="{% if page_obj.has_next %}?page={{ page_obj.next_page_number }}{{ th }}{% else %}#{% endif %}"
+                aria-label="Next">Next &rsaquo;</a>
+        </li>
+    </ul>
+</nav>
+{% endwith %}
+{% endif %}
 
 {% include "notice_popups.html" %}
 {% endblock %}

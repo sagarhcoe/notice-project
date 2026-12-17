@@ -109,21 +109,22 @@
                 <a>27</a><a>28</a><a>29</a><a>30</a><a>31</a>
             </div>
         </div>
+        {% if not request.user.is_authenticated %}
         <div class="sec">Quick filters / द्रुत छनोट</div>
         <div>
-            <a class="it" href="{% url 'index' %}{{ t }}#all"><span>All notices / सबै सूचनाहरू</span><span
+            <a class="it" href="{% url 'index' %}{{ t }}?type=all"><span>All notices / सबै सूचनाहरू</span><span
                     class="cnt">6</span></a>
-            <a class="it" href="{% url 'index' %}{{ t }}#today"><span>Today's notices / आजका सूचनाहरू</span><span
+            <a class="it" href="{% url 'index' %}{{ t }}?type=today"><span>Today's notices / आजका सूचनाहरू</span><span
                     class="cnt">2</span></a>
-            <a class="it" href="{% url 'index' %}{{ t }}#week"><span>This week / यस हप्ता</span><span
+            <a class="it" href="{% url 'index' %}{{ t }}?type=week"><span>This week / यस हप्ता</span><span
                     class="cnt">5</span></a>
-            <a class="it" href="{% url 'index' %}{{ t }}#month"><span>This month / यस महिना</span><span
+            <a class="it" href="{% url 'index' %}{{ t }}?type=month"><span>This month / यस महिना</span><span
                     class="cnt">4</span></a>
-            <a class="it" href="{% url 'index' %}{{ t }}#unread"><span>Unread notices / नपढिएका सूचनाहरू</span><span
-                    class="cnt">2</span></a>
-            <a class="it" href="{% url 'index' %}{{ t }}#urgent"><span>Important / urgent / महत्त्वपूर्ण /
+            <a class="it" href="{% url 'index' %}{{ t }}?type=urgent"><span>Important / urgent / महत्त्वपूर्ण /
                     अत्यावश्यक</span><span class="cnt">3</span></a>
+            <a class="it" style="margin-top: 3rem;" href="{% url 'login' %}"><span>Login</span></a>
         </div>
+        {% else %}
         <div class="sec">Navigation / नेभिगेसन</div>
         <nav>
             <a class="it {% block on_board %}{% endblock %}" href="{% url 'index' %}{{ t }}"><span
@@ -169,6 +170,7 @@
                 </form>
             </div>
         </details>
+        {% endif %}
 
 
     </aside>
@@ -186,9 +188,9 @@
                     </svg></span><input class="form-control" placeholder="Search notices… / सूचना खोज्नुहोस्…"
                     aria-label="Search notices">
             </form>
-            <a class="btn-i" href="/notifications.html{{ t }}" title="Notifications / सूचनाहरू"><svg class="ic">
+            <!-- <a class="btn-i" href="/notifications.html{{ t }}" title="Notifications / सूचनाहरू"><svg class="ic">
                     <use href="#i-bell" />
-                </svg><b>2</b></a>
+                </svg><b>2</b></a> -->
             <a class="btn-i" href="{{ request.path }}{{ t|yesno:',?theme=dark' }}"
                 title="Toggle theme / थिम परिवर्तन गर्नुहोस्">◐</a>
         </header>

@@ -1,6 +1,8 @@
+from datetime import datetime
 from django.db import models
 
 from users.models import Office
+import mimetypes
 
 
 class Notice(models.Model):
@@ -26,10 +28,20 @@ class Notice(models.Model):
     title = models.CharField(max_length=255)
     description = models.TextField()
 
-    attachment = models.FileField(upload_to="notice-files/")
+    attachment = models.FileField(upload_to="notice-files/", null=True, blank=True)
 
     class Meta:
         db_table = "notices"
 
     def __str__(self):
         return self.title
+    
+    @property
+    def is_new(self):
+        return self.publish_date == datetime.now().date()
+
+    @property
+    def attachment_mimetype(self):
+        return mimetypes.guess_type(self.attachment.name)[0] if self.attachment else ''
+
+    

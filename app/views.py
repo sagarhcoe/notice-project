@@ -1,3 +1,7 @@
+from django.utils import numberformat
+import enum
+import django.utils.numberformat
+from django.db.models import enums
 from django.urls import reverse_lazy, reverse
 from notices.models import Notice
 import random
@@ -21,8 +25,28 @@ from django.contrib.auth import authenticate, login, logout
 
 from django.contrib import messages
 
-class HomePageView(TemplateView):
+class HomePageView(ListView):
     template_name = "index.html"
+    queryset = Notice.objects.all().order_by("-publish_date")
+    paginate_by = 1
+
+    def get_context_data(self, **kwargs):
+        data = super().get_context_data(**kwargs)
+        # breakpoint()
+        page_obj = data.get("page_obj")
+
+        # COMMENT TO UNDERSTAND PAGINATOR
+        for num in page_obj.paginator.page_range:
+            if num == page_obj.number:
+                print(f"ACTIVE {num}")
+            elif num == 1 or num == page_obj.paginator.num_pages or num > (page_obj.number -3) and num < (page_obj.number+ 3) :
+                print(f"?page={num}")
+            elif num == (page_obj.number-3) or num == (page_obj.number + 3):
+                print(f"&hellip;")
+            else:
+                print(f"SKIPPED PAGE >>> {num}")
+        
+        return data
 
 class LoginView(TemplateView):
     template_name = "login.html"
@@ -122,10 +146,17 @@ class CircularAddView(LoginRequiredMixin, CreateView):
         )
         return data
 
-    def form_invalid(self, form=None):
+    def form_invalid(self, form=None):        
         """If the form is invalid, render the invalid form."""
+        messages.info(self.request,f"Invalid Data, {form.errors}")
         return self.render_to_response(self.get_context_data(form=form))
     
+    
+    def form_valid(self, form):
+        """If the form is valid, save the associated model."""
+        self.object = form.save()
+        messages.success(self.request, f"Notice Added Successfully!")
+        return super().form_valid(form)
 
 
 

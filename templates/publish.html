@@ -32,18 +32,19 @@
                 <option value="U">Urgent / अत्यावश्यक</option>
             </select>
         </div>
-    </div>
-    <label>Recipients (none selected = all offices) / प्राप्तकर्ता (कुनै छनोट नभए सबै कार्यालयमा)</label>
-    <div class="chips">
-        {% for i in offices %}
-        <label><input name="office" value="{{i.id}}" type="checkbox">{{i.name}}</label>
-        {% endfor %}
-    </div>
-    <label for="pb">Details / विवरण</label>
-    <textarea class="form-control" id="pb" rows="5" required name="description"></textarea>
-    <label for="pf">Attachment (PDF, DOCX, XLSX) / संलग्न फाइल</label>
-    <input type="file" class="form-control" id="pf" accept=".pdf,.docx,.xlsx" name="attachment">
-    <button class="btn btn-primary mt-3">Publish &amp; email all recipients / प्रकाशित गरी सबैलाई इमेल
-        पठाउनुहोस्</button>
+        <input type="text" hidden name="office" value="{{request.user.office.pk}}">
+
+        <label>Recipients (none selected = all offices) / प्राप्तकर्ता (कुनै छनोट नभए सबै कार्यालयमा)</label>
+        <div class="chips">
+            {% for i in offices %}
+            <label><input name="target_offices" value="{{i.id}}" type="checkbox">{{i.name}}</label>
+            {% endfor %}
+        </div>
+        <label for="pb">Details / विवरण</label>
+        <textarea class="form-control" id="pb" rows="5" required name="description"></textarea>
+        <label for="pf">Attachment (PDF, DOCX, XLSX) / संलग्न फाइल</label>
+        <input type="file" class="form-control" id="pf" accept=".pdf,.docx,.xlsx" name="attachment">
+        <button class="btn btn-primary mt-3">Publish &amp; email all recipients / प्रकाशित गरी सबैलाई इमेल
+            पठाउनुहोस्</button>
 </form>
 {% endblock %}
