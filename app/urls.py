@@ -1,4 +1,4 @@
-from app.views import HomePageView,  NotificationsView, TrackingView, UserManagementView, OfficeManagementView, SettingsView, LoginView, LogoutPageView, CircularAddView
+from app.views import HomePageView,  NotificationsView, TrackingView, UserManagementView, OfficeManagementView, SettingsView, LoginView, LogoutPageView, CircularAddView, mark_notification
 from django.urls import path
 
 
@@ -14,4 +14,8 @@ urlpatterns = [
     path("user-management/", UserManagementView.as_view(), name="user-management"),
     path("office-management/", OfficeManagementView.as_view(), name="office-management"),
     path("settings/", SettingsView.as_view(), name="settings"),
+    # 
+    path("mark-seen/<str:pk>/", mark_notification, name="mark-seen"),
+    
+
 ]

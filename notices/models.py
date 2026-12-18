@@ -44,4 +44,20 @@ class Notice(models.Model):
     def attachment_mimetype(self):
         return mimetypes.guess_type(self.attachment.name)[0] if self.attachment else ''
 
+    @property
+    def total_notification_count(self):
+        return self.notifications.all().count()
+
+    @property
+    def read_count(self):
+        return self.notifications.filter(is_read=True).count()
     
+class Notifications(models.Model):
+    notice = models.ForeignKey(Notice, on_delete=models.CASCADE, related_name="notifications")
+    user = models.ForeignKey("users.User", on_delete=models.CASCADE, related_name="notifications")
+    
+    created_at = models.DateTimeField(auto_now_add=True)
+    is_read = models.BooleanField(default=False)
+
+    class Meta:
+        db_table = "notifications"

@@ -19,7 +19,7 @@
                     <use href="#i-file" />
                 </svg></span>
             <div>
-                <div class="n">6</div><small>Total notices / जम्मा सूचनाहरू</small>
+                <div class="n">{{page_obj.paginator.count}}</div><small>Total notices / जम्मा सूचनाहरू</small>
             </div>
         </div>
     </div>
@@ -28,7 +28,7 @@
                     <use href="#i-mail" />
                 </svg></span>
             <div>
-                <div class="n">2</div><small>Unread / नपढिएका</small>
+                <div class="n">{{unread_count}}</div><small>Unread / नपढिएका</small>
             </div>
         </div>
     </div>
@@ -37,7 +37,7 @@
                     <use href="#i-alert" />
                 </svg></span>
             <div>
-                <div class="n">1</div><small>Urgent / अत्यावश्यक</small>
+                <div class="n">{{urgent_count}}</div><small>Urgent / अत्यावश्यक</small>
             </div>
         </div>
     </div>
@@ -46,7 +46,7 @@
                     <use href="#i-clock" />
                 </svg></span>
             <div>
-                <div class="n">2</div><small>Published today / आज प्रकाशित</small>
+                <div class="n">{{published_today_count}}</div><small>Published today / आज प्रकाशित</small>
             </div>
         </div>
     </div>
@@ -66,7 +66,7 @@
 
 <div class="board">
     {% for notice in object_list %}
-    <div class="card nt urgent f-today f-week f-month f-unread f-urgent">
+    <div class="card nt urgent f-today f-week f-month f-unread f-urgent" onclick="markSeen('{{notice.id}}')">
         <div class="rw">
             <div class="meta"><span class="tag">{{notice.get_notice_type_display}}</span><span
                     class="tag u">{{notice.get_priority_display}}</span>
@@ -76,7 +76,8 @@
             </div>
             <small class="ref">#{{notice.ref_no}}</small>
         </div>
-        <h3 class="unr"><button class="stretched-link" popovertarget="n1">{{notice.title}}</button></h3>
+        <h3 class="unr"><button class="stretched-link" popovertarget="n{{forloop.counter}}">{{notice.title}}</button>
+        </h3>
         <p>{{notice.description}}</p>
         <div class="ft">
             <span class="org"><i>{{notice.office.name|upper|slice:':2'}}</i>{{notice.office.name}}</span>
@@ -89,7 +90,7 @@
         </div>
         <div>
             <div class="bar"><i style="width:20%"></i></div>
-            <small class="vl">2 of 10 viewed</small>
+            <small class="vl">{{notice.read_count}} of {{notice.total_notification_count}} viewed</small>
         </div>
     </div>
     {% endfor %}
@@ -103,20 +104,22 @@
     </small>
     <ul class="pagination pagination-sm mb-0">
         <li class="page-item {% if not page_obj.has_previous %}disabled{% endif %}">
-            <a class="page-link" href="{% if page_obj.has_previous %}?page={{ page_obj.previous_page_number }}{{ th }}{% else %}#{% endif %}"
+            <a class="page-link"
+                href="{% if page_obj.has_previous %}?page={{ page_obj.previous_page_number }}{{ th }}{% else %}#{% endif %}"
                 aria-label="Previous">&lsaquo; Prev</a>
         </li>
         {% for num in page_obj.paginator.page_range %}
-            {% if num == page_obj.number %}
-            <li class="page-item active" aria-current="page"><span class="page-link">{{ num }}</span></li>
-            {% elif num == 1 or num == page_obj.paginator.num_pages or num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
-            <li class="page-item"><a class="page-link" href="?page={{ num }}{{ th }}">{{ num }}</a></li>
-            {% elif num == page_obj.number|add:'-3' or num == page_obj.number|add:'3' %}
+        {% if num == page_obj.number %}
+        <li class="page-item active" aria-current="page"><span class="page-link">{{ num }}</span></li>
+        {% elif num == 1 or num == page_obj.paginator.num_pages or num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %} 
+        <li class="page-item"><a class="page-link" href="?page={{ num }}{{ th }}">{{ num }}</a></li>
+        {% elif num == page_obj.number|add:'-3' or num == page_obj.number|add:'3' %}
             <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
-            {% endif %}
+        {% endif %}
         {% endfor %}
         <li class="page-item {% if not page_obj.has_next %}disabled{% endif %}">
-            <a class="page-link" href="{% if page_obj.has_next %}?page={{ page_obj.next_page_number }}{{ th }}{% else %}#{% endif %}"
+            <a class="page-link"
+                href="{% if page_obj.has_next %}?page={{ page_obj.next_page_number }}{{ th }}{% else %}#{% endif %}"
                 aria-label="Next">Next &rsaquo;</a>
         </li>
     </ul>
@@ -125,4 +128,15 @@
 {% endif %}
 
 {% include "notice_popups.html" %}
+
+<script>
+    const markSeen = (id) => {
+        fetch(`/mark-seen/${id}/`).then(r=>r.json()).then(r=> {
+            Swal.fire({
+                title: "",
+                text: r?.message,
+            });
+        })
+    }
+</script>
 {% endblock %}

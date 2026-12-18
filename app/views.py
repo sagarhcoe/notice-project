@@ -1,9 +1,8 @@
-from django.utils import numberformat
-import enum
-import django.utils.numberformat
-from django.db.models import enums
-from django.urls import reverse_lazy, reverse
-from notices.models import Notice
+from django.http import JsonResponse
+from django.db.models.query import QuerySet
+from datetime import datetime
+from django.urls import reverse_lazy
+from notices.models import Notice, Notifications
 import random
 from users.models import Office, User
 from core import settings
@@ -11,7 +10,7 @@ from app.forms import LoginForm, OfficeForm, UserForm
 from django.views.generic import TemplateView, ListView, DetailView, RedirectView, CreateView, UpdateView,  DeleteView
 
 # Can use this view for login
-from django.contrib.auth.views import LoginView as LoginVew, LogoutView
+# from django.contrib.auth.views import LoginView , LogoutView
 
 from django.shortcuts import redirect
 # Class based
@@ -20,7 +19,6 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 # Decorator, function based
 from django.contrib.auth.decorators import login_required
 
-
 from django.contrib.auth import authenticate, login, logout
 
 from django.contrib import messages
@@ -28,7 +26,7 @@ from django.contrib import messages
 class HomePageView(ListView):
     template_name = "index.html"
     queryset = Notice.objects.all().order_by("-publish_date")
-    paginate_by = 1
+    paginate_by = 9
 
     def get_context_data(self, **kwargs):
         data = super().get_context_data(**kwargs)
@@ -45,7 +43,17 @@ class HomePageView(ListView):
                 print(f"&hellip;")
             else:
                 print(f"SKIPPED PAGE >>> {num}")
-        
+
+        unread_count = 0
+        urgent_count = self.queryset.filter(priority="U").count()
+        published_today_count = self.queryset.filter(publish_date=datetime.now().date()).count()
+
+        data.update(
+            unread_count = unread_count,
+            urgent_count = urgent_count,
+            published_today_count = published_today_count,
+        )
+
         return data
 
 class LoginView(TemplateView):
@@ -125,7 +133,7 @@ class UserManagementView(LoginRequiredMixin, ListView):
         
         return redirect("user-management")
 
-
+from django.db.transaction import atomic
 class CircularAddView(LoginRequiredMixin, CreateView):
     template_name = "publish.html"
     model = Notice
@@ -151,21 +159,73 @@ class CircularAddView(LoginRequiredMixin, CreateView):
         messages.info(self.request,f"Invalid Data, {form.errors}")
         return self.render_to_response(self.get_context_data(form=form))
     
+    def push_notifications(self):
+        notice : Notice =  self.object
+        all_offices = notice.target_offices.all()
+        
+        users = []
+        notifications = []
+        
+        # Looping over all target offices  
+        for office in all_offices:
+            # Getting all the users realting to each office
+            office_users: QuerySet[User] = office.staffs.all()
+            users = [*users, *list(office_users)]
+
+        # Looping over all target users
+        for user in users:
+            # Making Noticiation instance for every target user
+            notifications.append(
+                # instantiating the Notification class
+                Notifications(
+                    notice = notice,
+                    user = user,
+                )
+            )
+
+        # Bulk create
+        # Insets all items or model's instance at once 
+        Notifications.objects.bulk_create(notifications)
     
+    @atomic
     def form_valid(self, form):
         """If the form is valid, save the associated model."""
         self.object = form.save()
         messages.success(self.request, f"Notice Added Successfully!")
-        return super().form_valid(form)
+        response = super().form_valid(form)
+        
+        # At this instance, the object is created and is found with self.object
+        # This function is responsible to push notification to the intended office users 
+        self.push_notifications()
 
-
+        return response
 
 class NotificationsView(LoginRequiredMixin, TemplateView):
     template_name = "notifications.html"
 
 class TrackingView(LoginRequiredMixin, TemplateView):
-
     template_name = "tracking.html"
 
 class SettingsView(LoginRequiredMixin, TemplateView):
     template_name = "settings.html"
+
+@login_required
+def mark_notification(request, pk):
+    user : User = request.user
+
+    notification : Notifications = Notifications.objects.filter(user=user, notice_id=pk).first()
+
+    if notification:  
+        notification.is_read = True
+        notification.save(update_fields=["is_read"])
+
+        data = {"message":"Read Successfully"}
+        status_code = 200
+    else:  
+        data = {"message":"Read Unsuccess"}
+        status_code = 400
+
+    response = JsonResponse(data)
+    response.status_code = status_code
+
+    return response 
